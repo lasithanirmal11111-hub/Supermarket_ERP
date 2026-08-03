@@ -1,0 +1,10 @@
+com\supermarket\erp\repository\SupplierRepository.class
+com\supermarket\erp\controller\SupplierController.class
+com\supermarket\erp\controller\HomeController.class
+com\supermarket\erp\controller\ProductController.class
+com\supermarket\erp\entity\Product.class
+com\supermarket\erp\repository\ProductRepository.class
+com\supermarket\erp\service\ProductService.class
+com\supermarket\erp\service\SupplierService.class
+com\supermarket\erp\entity\Supplier.class
+com\supermarket\erp\ErpApplication.class

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${product.id == null ? 'Add Product' : 'Edit Product'})}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h3 class="mb-0 text-primary">
+                        <i class="bi" th:classappend="${product.id == null ? 'bi-plus-circle' : 'bi-pencil-square'}"></i>
+                        <span th:text="${product.id == null ? 'Add New Product' : 'Edit Product'}"></span>
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{${product.id == null ? '/products/add' : '/products/edit/' + product.id}}" 
+                          th:object="${product}" method="post">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="barcode" class="form-label">Barcode (EAN/UPC) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+                                    <input type="text" class="form-control" id="barcode" th:field="*{barcode}" 
+                                           th:classappend="${#fields.hasErrors('barcode')} ? 'is-invalid' : ''"
+                                           placeholder="e.g. 1234567890123">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('barcode')}" th:errors="*{barcode}"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Product Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}"
+                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="category" th:field="*{category}"
+                                       th:classappend="${#fields.hasErrors('category')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="supplier" class="form-label">Supplier</label>
+                                <select class="form-select" id="supplier" th:field="*{supplier}">
+                                    <option value="">-- Select a Supplier --</option>
+                                    <option th:each="sup : ${suppliers}" 
+                                            th:value="${sup.id}" 
+                                            th:text="${sup.name}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}"
+                                           th:classappend="${#fields.hasErrors('price')} ? 'is-invalid' : ''">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="stockQuantity" class="form-label">Stock Quantity <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="stockQuantity" th:field="*{stockQuantity}"
+                                       th:classappend="${#fields.hasErrors('stockQuantity')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/products}" class="btn btn-light border">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save"></i> Save Product
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{layout :: scripts}"></footer>
+</body>
+</html>

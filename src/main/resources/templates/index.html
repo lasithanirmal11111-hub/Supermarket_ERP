@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+<div th:replace="~{layout :: messages}"></div>
+
+<div class="container mt-4">
+    <div class="row text-center">
+        <div class="col-md-12 mb-4">
+            <h1 class="display-5 text-primary fw-bold">Supermarket Chain ERP</h1>
+            <p class="lead text-muted">Manage your Products and Suppliers efficiently.</p>
+        </div>
+    </div>
+    
+    <div class="row justify-content-center">
+        <!-- Products Card -->
+        <div class="col-md-5 mb-4">
+            <div class="card h-100 text-center py-4 hover-shadow">
+                <div class="card-body">
+                    <i class="bi bi-box-seam display-1 text-primary mb-3"></i>
+                    <h2 class="card-title h3">Product Management</h2>
+                    <p class="card-text text-muted">View, add, edit, or delete supermarket products with barcode integration.</p>
+                    <a th:href="@{/products}" class="btn btn-outline-primary btn-lg mt-2 btn-custom">
+                        Manage Products
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Suppliers Card -->
+        <div class="col-md-5 mb-4">
+            <div class="card h-100 text-center py-4 hover-shadow">
+                <div class="card-body">
+                    <i class="bi bi-truck display-1 text-success mb-3"></i>
+                    <h2 class="card-title h3">Supplier Management</h2>
+                    <p class="card-text text-muted">Keep track of your suppliers and integrate them directly with your product inventory.</p>
+                    <a th:href="@{/suppliers}" class="btn btn-outline-success btn-lg mt-2 btn-custom">
+                        Manage Suppliers
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{layout :: scripts}"></footer>
+<style>
+    .hover-shadow { transition: box-shadow 0.3s ease-in-out; }
+    .hover-shadow:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+</style>
+</body>
+</html>
