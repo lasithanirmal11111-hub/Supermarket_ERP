@@ -37,7 +37,7 @@
                                 <label for="purchaseOrder" class="form-label">Purchase Order <span class="text-danger">*</span></label>
                                 <select class="form-select" id="purchaseOrder" th:field="*{purchaseOrder}" th:classappend="${#fields.hasErrors('purchaseOrder')} ? 'is-invalid' : ''">
                                     <option value="">-- Select Purchase Order --</option>
-                                    <option th:each="po : ${purchaseOrders}" th:value="${po.id}" th:text="${po.orderNumber + ' (' + po.supplier.companyName + ')'}"></option>
+                                    <option th:each="po : ${purchaseOrders}" th:value="${po.id}" th:text="${po.orderNumber + ' (' + po.supplier.name + ')'}"></option>
                                 </select>
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('purchaseOrder')}" th:errors="*{purchaseOrder}"></div>
                             </div>

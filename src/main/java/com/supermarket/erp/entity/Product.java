@@ -45,17 +45,27 @@ public class Product {
     @Column(nullable = false, length = 80)
     private String category;
 
-    /** Selling price in local currency. */
-    @NotNull(message = "Price is required")
-    @Positive(message = "Price must be a positive number")
-    @Column(nullable = false)
-    private Double price;
+    @Column(length = 50)
+    private String brand;
 
-    /** Current stock quantity in units. */
-    @NotNull(message = "Stock quantity is required")
-    @Min(value = 0, message = "Stock quantity cannot be negative")
-    @Column(name = "stock_quantity", nullable = false)
-    private Integer stockQuantity;
+    @Column(length = 20)
+    private String size;
+
+    @Column(length = 20)
+    private String color;
+
+    @NotNull(message = "Purchase price is required")
+    @Positive(message = "Purchase price must be positive")
+    @Column(name = "purchase_price", nullable = false)
+    private Double purchasePrice;
+
+    @NotNull(message = "Selling price is required")
+    @Positive(message = "Selling price must be positive")
+    @Column(name = "selling_price", nullable = false)
+    private Double sellingPrice;
+
+    @Column(length = 20)
+    private String status;
 
     /**
      * The supplier who provides this product.

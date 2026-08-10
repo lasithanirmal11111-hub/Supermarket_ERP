@@ -37,7 +37,7 @@
                                 <label for="supplier" class="form-label">Supplier <span class="text-danger">*</span></label>
                                 <select class="form-select" id="supplier" th:field="*{supplier}" th:classappend="${#fields.hasErrors('supplier')} ? 'is-invalid' : ''">
                                     <option value="">-- Select Supplier --</option>
-                                    <option th:each="sup : ${suppliers}" th:value="${sup.id}" th:text="${sup.companyName}"></option>
+                                    <option th:each="sup : ${suppliers}" th:value="${sup.id}" th:text="${sup.name}"></option>
                                 </select>
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('supplier')}" th:errors="*{supplier}"></div>
                             </div>

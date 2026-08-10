@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.http.ResponseEntity;
 
 @Controller
 @RequestMapping("/products")
@@ -93,5 +94,13 @@ public class ProductController {
             redirectAttributes.addFlashAttribute("errorMessage", "Error deleting product.");
         }
         return "redirect:/products";
+    }
+
+    @GetMapping("/api/barcode/{barcode}")
+    @ResponseBody
+    public ResponseEntity<Product> getProductByBarcode(@PathVariable("barcode") String barcode) {
+        return productService.getProductByBarcode(barcode)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }

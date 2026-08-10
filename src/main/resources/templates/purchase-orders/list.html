@@ -33,7 +33,7 @@
                         <td th:text="${po.id}"></td>
                         <td class="fw-bold" th:text="${po.orderNumber}"></td>
                         <td th:text="${po.orderDate}"></td>
-                        <td th:text="${po.supplier.companyName}"></td>
+                        <td th:text="${po.supplier.name}"></td>
                         <td>
                             <span th:class="${po.status == 'COMPLETED' ? 'badge bg-success' : (po.status == 'CANCELLED' ? 'badge bg-danger' : 'badge bg-warning text-dark')}"
                                   th:text="${po.status}"></span>

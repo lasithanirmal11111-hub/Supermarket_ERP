@@ -41,4 +41,11 @@ public class GoodsReceivedNote {
     @Size(max = 255, message = "Remarks may not exceed 255 characters")
     @Column(length = 255)
     private String remarks;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "received_by")
+    private User receivedBy;
+
+    @OneToMany(mappedBy = "goodsReceivedNote", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<GoodsReceiptItem> items = new java.util.ArrayList<>();
 }

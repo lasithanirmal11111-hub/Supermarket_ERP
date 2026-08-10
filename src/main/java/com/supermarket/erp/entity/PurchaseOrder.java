@@ -26,8 +26,16 @@ public class PurchaseOrder {
     private String orderNumber;
 
     @NotNull(message = "Order Date is required")
-    @Column(name = "order_date", nullable = false)
-    private LocalDate orderDate;
+    @Column(name = "po_date", nullable = false)
+    private LocalDate poDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by")
+    private User createdBy;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "approved_by")
+    private User approvedBy;
 
     @NotNull(message = "Supplier is required")
     @ManyToOne(fetch = FetchType.LAZY)
@@ -42,4 +50,7 @@ public class PurchaseOrder {
     @PositiveOrZero(message = "Total Amount must be zero or positive")
     @Column(name = "total_amount", nullable = false)
     private Double totalAmount;
+
+    @OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL, orphanRemoval = true)
+    private java.util.List<PurchaseOrderItem> items = new java.util.ArrayList<>();
 }

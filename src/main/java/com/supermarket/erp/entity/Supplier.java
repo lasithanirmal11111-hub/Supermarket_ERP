@@ -57,6 +57,12 @@ public class Supplier {
     @Column(nullable = false, length = 255)
     private String address;
 
+    @Column(name = "bank_details")
+    private String bankDetails;
+
+    @Column(length = 20)
+    private String status;
+
     /**
      * Products supplied by this supplier.
      * mappedBy = "supplier" refers to the {@code supplier} field in {@link Product}.

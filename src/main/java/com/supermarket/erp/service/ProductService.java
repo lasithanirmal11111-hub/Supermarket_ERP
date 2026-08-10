@@ -59,6 +59,13 @@ public class ProductService {
     }
 
     /**
+     * Get product by barcode.
+     */
+    public java.util.Optional<Product> getProductByBarcode(String barcode) {
+        return productRepository.findByBarcode(barcode);
+    }
+
+    /**
      * Check if a barcode is used by a different product.
      */
     public boolean isBarcodeUsedByOtherProduct(String barcode, Long productId) {
