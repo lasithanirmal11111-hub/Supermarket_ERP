@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${location.id == null ? 'Add Location' : 'Edit Location'})}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+<div th:replace="~{layout :: messages}"></div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i th:class="${location.id == null ? 'bi bi-plus-circle' : 'bi bi-pencil'}"></i>
+                        <span th:text="${location.id == null ? 'Add Location' : 'Edit Location'}"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{${location.id == null ? '/locations/add' : '/locations/edit/' + location.id}}"
+                          th:object="${location}" method="post">
+                        
+                        <div class="mb-3">
+                            <label for="locationName" class="form-label">Location Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="locationName" th:field="*{locationName}" th:classappend="${#fields.hasErrors('locationName')} ? 'is-invalid' : ''">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('locationName')}" th:errors="*{locationName}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" rows="3" th:field="*{address}"></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/locations}" class="btn btn-secondary btn-custom">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-custom">Save Location</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{layout :: scripts}"></footer>
+</body>
+</html>

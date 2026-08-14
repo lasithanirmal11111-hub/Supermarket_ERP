@@ -26,9 +26,9 @@
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('orderNumber')}" th:errors="*{orderNumber}"></div>
                             </div>
                             <div class="col-md-6">
-                                <label for="orderDate" class="form-label">Order Date <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="orderDate" th:field="*{orderDate}" th:classappend="${#fields.hasErrors('orderDate')} ? 'is-invalid' : ''">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('orderDate')}" th:errors="*{orderDate}"></div>
+                                <label for="poDate" class="form-label">Order Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="poDate" th:field="*{poDate}" th:classappend="${#fields.hasErrors('poDate')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('poDate')}" th:errors="*{poDate}"></div>
                             </div>
                         </div>
 
@@ -37,7 +37,7 @@
                                 <label for="supplier" class="form-label">Supplier <span class="text-danger">*</span></label>
                                 <select class="form-select" id="supplier" th:field="*{supplier}" th:classappend="${#fields.hasErrors('supplier')} ? 'is-invalid' : ''">
                                     <option value="">-- Select Supplier --</option>
-                                    <option th:each="sup : ${suppliers}" th:value="${sup.id}" th:text="${sup.companyName}"></option>
+                                    <option th:each="sup : ${suppliers}" th:value="${sup.id}" th:text="${sup.name}"></option>
                                 </select>
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('supplier')}" th:errors="*{supplier}"></div>
                             </div>

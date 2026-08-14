@@ -13,6 +13,17 @@
         </a>
     </div>
 
+    <!-- Barcode Scanner Search -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+                <input type="text" id="barcodeSearch" class="form-control form-control-lg" placeholder="Scan or type barcode to search..." autofocus>
+                <button class="btn btn-outline-secondary" type="button" id="clearSearch">Clear</button>
+            </div>
+        </div>
+    </div>
+
     <div class="card shadow-sm">
         <div class="card-body p-0">
             <div class="table-responsive">
@@ -24,13 +35,13 @@
                             <th>Name</th>
                             <th>Category</th>
                             <th>Price</th>
-                            <th>Stock</th>
+                            <th>Status</th>
                             <th>Supplier</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr th:if="${#lists.isEmpty(products)}">
+                        <tr th:if="${#lists.isEmpty(products)}" class="no-products-row">
                             <td colspan="8" class="text-center text-muted py-4">No products found. Start by adding one!</td>
                         </tr>
                         <tr th:each="product : ${products}">
@@ -38,10 +49,9 @@
                             <td><span class="badge bg-secondary" th:text="${product.barcode}"></span></td>
                             <td th:text="${product.name}" class="fw-bold"></td>
                             <td th:text="${product.category}"></td>
-                            <td th:text="${'$' + #numbers.formatDecimal(product.price, 1, 2)}"></td>
+                            <td th:text="${'$' + #numbers.formatDecimal(product.sellingPrice, 1, 2)}"></td>
                             <td>
-                                <span th:class="${product.stockQuantity < 10 ? 'text-danger fw-bold' : 'text-success'}" 
-                                      th:text="${product.stockQuantity}"></span>
+                                <span class="badge bg-info" th:text="${product.status}"></span>
                             </td>
                             <td>
                                 <span th:if="${product.supplier != null}" th:text="${product.supplier.name}"></span>
@@ -66,5 +76,51 @@
 </div>
 
 <footer th:replace="~{layout :: scripts}"></footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const searchInput = document.getElementById('barcodeSearch');
+        const clearBtn = document.getElementById('clearSearch');
+        const tableRows = document.querySelectorAll('tbody tr:not(.no-products-row)');
+        const noProductsRow = document.querySelector('.no-products-row');
+
+        // Prevent form submission if enter is pressed
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+
+        // Filter on input (works for rapid scanner typing too)
+        searchInput.addEventListener('input', function() {
+            const filterValue = this.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            tableRows.forEach(row => {
+                // The barcode is in the second column (nth-child(2))
+                const barcodeCell = row.querySelector('td:nth-child(2)');
+                if (barcodeCell) {
+                    const barcodeText = barcodeCell.textContent || barcodeCell.innerText;
+                    if (barcodeText.toLowerCase().includes(filterValue)) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Handle "No products found" visibility if needed
+            // (Assuming there's a tr with colspan=8 if list is empty originally, 
+            // but we might want to show a message if search yields no results)
+        });
+
+        clearBtn.addEventListener('click', function() {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+            searchInput.focus();
+        });
+    });
+</script>
 </body>
 </html>

@@ -20,6 +20,7 @@
                 <div class="card-body">
                     <i class="bi bi-box-seam display-1 text-primary mb-3"></i>
                     <h2 class="card-title h3">Product Management</h2>
+                    <h3 class="text-primary fw-bold" th:text="${productCount + ' Products'}">0 Products</h3>
                     <p class="card-text text-muted">View, add, edit, or delete supermarket products with barcode integration.</p>
                     <a th:href="@{/products}" class="btn btn-outline-primary btn-lg mt-2 btn-custom">
                         Manage Products
@@ -34,6 +35,7 @@
                 <div class="card-body">
                     <i class="bi bi-truck display-1 text-success mb-3"></i>
                     <h2 class="card-title h3">Supplier Management</h2>
+                    <h3 class="text-success fw-bold" th:text="${supplierCount + ' Suppliers'}">0 Suppliers</h3>
                     <p class="card-text text-muted">Keep track of your suppliers and integrate them directly with your product inventory.</p>
                     <a th:href="@{/suppliers}" class="btn btn-outline-success btn-lg mt-2 btn-custom">
                         Manage Suppliers
@@ -48,6 +50,7 @@
                 <div class="card-body">
                     <i class="bi bi-receipt display-1 text-info mb-3"></i>
                     <h2 class="card-title h3">Purchase Orders</h2>
+                    <h3 class="text-info fw-bold" th:text="${poCount + ' Orders'}">0 Orders</h3>
                     <p class="card-text text-muted">Create and manage purchase orders to keep your inventory well-stocked.</p>
                     <a th:href="@{/purchase-orders}" class="btn btn-outline-info btn-lg mt-2 btn-custom">
                         Manage POs
@@ -62,6 +65,7 @@
                 <div class="card-body">
                     <i class="bi bi-box-arrow-in-down display-1 text-warning mb-3"></i>
                     <h2 class="card-title h3">Goods Received Notes</h2>
+                    <h3 class="text-warning fw-bold" th:text="${grnCount + ' GRNs'}">0 GRNs</h3>
                     <p class="card-text text-muted">Track the receipt of goods against purchase orders.</p>
                     <a th:href="@{/grn}" class="btn btn-outline-warning btn-lg mt-2 btn-custom">
                         Manage GRNs

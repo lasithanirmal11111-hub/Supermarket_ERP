@@ -26,9 +26,9 @@
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('orderNumber')}" th:errors="*{orderNumber}"></div>
                             </div>
                             <div class="col-md-6">
-                                <label for="orderDate" class="form-label">Order Date <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="orderDate" th:field="*{orderDate}" th:classappend="${#fields.hasErrors('orderDate')} ? 'is-invalid' : ''">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('orderDate')}" th:errors="*{orderDate}"></div>
+                                <label for="poDate" class="form-label">Order Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="poDate" th:field="*{poDate}" th:classappend="${#fields.hasErrors('poDate')} ? 'is-invalid' : ''">
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('poDate')}" th:errors="*{poDate}"></div>
                             </div>
                         </div>
 

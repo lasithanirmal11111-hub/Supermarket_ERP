@@ -25,9 +25,10 @@
                                     <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
                                     <input type="text" class="form-control" id="barcode" th:field="*{barcode}" 
                                            th:classappend="${#fields.hasErrors('barcode')} ? 'is-invalid' : ''"
-                                           placeholder="e.g. 1234567890123">
+                                           placeholder="e.g. 1234567890123" autofocus>
                                     <div class="invalid-feedback" th:if="${#fields.hasErrors('barcode')}" th:errors="*{barcode}"></div>
                                 </div>
+                                <small class="text-muted" id="barcodeStatus">Scan a barcode to check if the product exists.</small>
                             </div>
                             <div class="col-md-6">
                                 <label for="name" class="form-label">Product Name <span class="text-danger">*</span></label>
@@ -57,19 +58,22 @@
 
                         <div class="row mb-4">
                             <div class="col-md-6">
-                                <label for="price" class="form-label">Price ($) <span class="text-danger">*</span></label>
+                                <label for="purchasePrice" class="form-label">Purchase Price ($) <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <span class="input-group-text">$</span>
-                                    <input type="number" step="0.01" class="form-control" id="price" th:field="*{price}"
-                                           th:classappend="${#fields.hasErrors('price')} ? 'is-invalid' : ''">
-                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                                    <input type="number" step="0.01" class="form-control" id="purchasePrice" th:field="*{purchasePrice}"
+                                           th:classappend="${#fields.hasErrors('purchasePrice')} ? 'is-invalid' : ''">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('purchasePrice')}" th:errors="*{purchasePrice}"></div>
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <label for="stockQuantity" class="form-label">Stock Quantity <span class="text-danger">*</span></label>
-                                <input type="number" class="form-control" id="stockQuantity" th:field="*{stockQuantity}"
-                                       th:classappend="${#fields.hasErrors('stockQuantity')} ? 'is-invalid' : ''">
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></div>
+                                <label for="sellingPrice" class="form-label">Selling Price ($) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="0.01" class="form-control" id="sellingPrice" th:field="*{sellingPrice}"
+                                           th:classappend="${#fields.hasErrors('sellingPrice')} ? 'is-invalid' : ''">
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('sellingPrice')}" th:errors="*{sellingPrice}"></div>
+                                </div>
                             </div>
                         </div>
 
@@ -87,5 +91,71 @@
 </div>
 
 <footer th:replace="~{layout :: scripts}"></footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const barcodeInput = document.getElementById('barcode');
+        const barcodeStatus = document.getElementById('barcodeStatus');
+        
+        barcodeInput.addEventListener('keydown', function(e) {
+            // Physical scanners typically send an 'Enter' keystroke after the barcode
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent form submission
+                
+                const barcode = this.value.trim();
+                if (barcode) {
+                    barcodeStatus.innerHTML = '<span class="text-info"><i class="spinner-border spinner-border-sm"></i> Looking up product...</span>';
+                    
+                    fetch('/products/api/barcode/' + barcode)
+                        .then(response => {
+                            if (response.ok) {
+                                return response.json();
+                            }
+                            throw new Error('Not found');
+                        })
+                        .then(product => {
+                            // Populate the form with existing product details
+                            document.getElementById('name').value = product.name;
+                            document.getElementById('category').value = product.category;
+                            document.getElementById('purchasePrice').value = product.purchasePrice;
+                            document.getElementById('sellingPrice').value = product.sellingPrice;
+                            if (product.supplier) {
+                                document.getElementById('supplier').value = product.supplier.id;
+                            }
+                            
+                            // Change form action to edit
+                            const form = document.querySelector('form');
+                            form.action = '/products/edit/' + product.id;
+                            
+                            // Update title
+                            document.querySelector('.card-header h3 span').textContent = 'Edit Product';
+                            document.querySelector('.card-header h3 i').className = 'bi bi-pencil-square';
+                            
+                            barcodeStatus.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> Product found and loaded for editing.</span>';
+                        })
+                        .catch(error => {
+                            // Product not found, it's a new product
+                            barcodeStatus.innerHTML = '<span class="text-primary"><i class="bi bi-info-circle"></i> New product detected. Please fill in the details.</span>';
+                            
+                            // Clear fields just in case it was previously populated
+                            document.getElementById('name').value = '';
+                            document.getElementById('category').value = '';
+                            document.getElementById('purchasePrice').value = '';
+                            document.getElementById('sellingPrice').value = '';
+                            document.getElementById('supplier').value = '';
+                            
+                            // Make sure form action is 'add'
+                            const form = document.querySelector('form');
+                            form.action = '/products/add';
+                            
+                            // Update title
+                            document.querySelector('.card-header h3 span').textContent = 'Add New Product';
+                            document.querySelector('.card-header h3 i').className = 'bi bi-plus-circle';
+                        });
+                }
+            }
+        });
+    });
+</script>
 </body>
 </html>
